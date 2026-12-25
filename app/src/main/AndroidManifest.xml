@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Stand-in for Google's Digital Wellbeing (com.google.android.apps.wellbeing).
+  The Pixel Watch app only enables DND/Bedtime sync when this package is installed,
+  enabled and at least a server-set version; it never checks the signature.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCodeMajor="1">
+
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <!-- Bedtime schedule: exact start/end alarms, re-armed after reboot. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <queries>
+        <package android:name="com.google.android.apps.wear.companion" />
+    </queries>
+
+    <application
+        android:label="Wellbeing shim"
+        android:icon="@android:drawable/ic_lock_idle_alarm"
+        android:allowBackup="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Pixel Watch app: "Bedtime schedule settings" -->
+            <intent-filter>
+                <action android:name="com.google.android.apps.wellbeing.action.WIND_DOWN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Pixel Watch app asks for Wind Down API access when DND/Bedtime sync is turned on. -->
+        <activity
+            android:name=".AccessActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="com.google.android.apps.wellbeing.action.REQUEST_ACCESS" />
+                <action android:name="com.google.android.apps.wellbeing.action.WITHDRAW_ACCESS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Wind Down API. call() checks the caller itself. -->
+        <provider
+            android:name=".WindDownProvider"
+            android:authorities="com.google.android.apps.wellbeing.api"
+            android:exported="true" />
+
+        <!-- Schedule alarms (explicit intent), and the system events after which the Bedtime state or the next
+             alarm may be outdated. Every event only re-runs the sync, which reads the real state; no extras are read. -->
+        <receiver
+            android:name=".ScheduleReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <!-- The app's own Bedtime mode was turned on or off in Settings / Quick Settings. -->
+                <action android:name="android.app.action.AUTOMATIC_ZEN_RULE_STATUS_CHANGED" />
+                <!-- Any mode turned Do Not Disturb on or off, including a picked Android mode. -->
+                <action android:name="android.app.action.INTERRUPTION_FILTER_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".ModeChangeJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+    </application>
+</manifest>
