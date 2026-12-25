@@ -36,6 +36,8 @@ public final class ScheduleReceiver extends BroadcastReceiver {
         if (picked != null) {
             schedule = picked.schedule;
             Bedtime.removeRule(context);
+            // If the in-app schedule takes over again within the same window, its start has to be applied anew.
+            state(context).edit().remove("applied").commit();
         } else {
             schedule = Schedule.load(context);
             applyPrevious(context, schedule, now, edited);
@@ -63,7 +65,7 @@ public final class ScheduleReceiver extends BroadcastReceiver {
      * switched on by hand.
      */
     private static void applyPrevious(Context context, Schedule schedule, ZonedDateTime now, boolean edited) {
-        SharedPreferences state = context.getSharedPreferences("scheduler", Context.MODE_PRIVATE);
+        SharedPreferences state = state(context);
         Schedule.Transition previous = schedule.previous(now);
         if (previous != null && state.getLong("applied", 0) != previous.millis) {
             if (previous.start || !edited) {
@@ -71,5 +73,9 @@ public final class ScheduleReceiver extends BroadcastReceiver {
             }
             state.edit().putLong("applied", previous.millis).commit();
         }
+    }
+
+    private static SharedPreferences state(Context context) {
+        return context.getSharedPreferences("scheduler", Context.MODE_PRIVATE);
     }
 }
