@@ -18,8 +18,8 @@ android {
         minSdk = 35
         targetSdk = 36
         // The manifest's versionCodeMajor puts this above any version the Pixel Watch app requires.
-        versionCode = 4
-        versionName = "1.2.0"
+        versionCode = 5
+        versionName = "1.2.1"
     }
 
     signingConfigs {

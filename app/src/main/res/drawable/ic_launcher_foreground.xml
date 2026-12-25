@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Watch straps -->
+    <path
+        android:fillColor="#FF8B7FE0"
+        android:pathData="M48,22.5 L60,22.5 Q62,22.5 62.4,24.5 L65,37.5 L43,37.5 L45.6,24.5 Q46,22.5 48,22.5 Z" />
+    <path
+        android:fillColor="#FF8B7FE0"
+        android:pathData="M48,85.5 L60,85.5 Q62,85.5 62.4,83.5 L65,70.5 L43,70.5 L45.6,83.5 Q46,85.5 48,85.5 Z" />
+    <!-- Crown -->
+    <path
+        android:strokeColor="#FFE9E5FF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M76,51.5 L76,56.5" />
+    <!-- Case -->
+    <path
+        android:strokeColor="#FFE9E5FF"
+        android:strokeWidth="4.5"
+        android:pathData="M54,35.5 A18.5,18.5 0 1,1 54,72.5 A18.5,18.5 0 1,1 54,35.5 Z" />
+    <!-- Moon -->
+    <path
+        android:fillColor="#FFFFD98A"
+        android:pathData="M51.16,44.16 A11,11 0 1,0 63.84,56.84 A9,9 0 0,1 51.16,44.16 Z" />
+</vector>

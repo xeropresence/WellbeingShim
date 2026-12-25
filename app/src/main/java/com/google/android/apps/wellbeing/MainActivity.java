@@ -2,7 +2,9 @@ package com.google.android.apps.wellbeing;
 
 import android.app.Activity;
 import android.app.TimePickerDialog;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.text.format.DateFormat;
@@ -29,6 +31,10 @@ import java.util.Locale;
 
 /** Status and Bedtime schedule screen; also the configuration activity of the app's own Bedtime mode. */
 public final class MainActivity extends Activity {
+    /** Settings.ACTION_NOTIFICATION_POLICY_ACCESS_DETAIL_SETTINGS, which the public SDK leaves out. */
+    private static final String ACTION_ACCESS_DETAIL =
+            "android.settings.NOTIFICATION_POLICY_ACCESS_DETAIL_SETTINGS";
+
     private TextView status;
     private Button access;
     private Button toggle;
@@ -61,8 +67,7 @@ public final class MainActivity extends Activity {
         root.addView(status, wide);
         access = new Button(this);
         access.setText("Grant Do Not Disturb access");
-        access.setOnClickListener(v ->
-                startActivity(new Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)));
+        access.setOnClickListener(v -> openAccessSettings());
         root.addView(access, wide);
         toggle = new Button(this);
         toggle.setOnClickListener(v ->
@@ -127,6 +132,15 @@ public final class MainActivity extends Activity {
         scroll.setFitsSystemWindows(true);
         scroll.addView(root);
         setContentView(scroll);
+    }
+
+    /** Opens this app's own Do Not Disturb access page, or the list of all apps where that page is missing. */
+    private void openAccessSettings() {
+        try {
+            startActivity(new Intent(ACTION_ACCESS_DETAIL, Uri.fromParts("package", getPackageName(), null)));
+        } catch (ActivityNotFoundException e) {
+            startActivity(new Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS));
+        }
     }
 
     @Override

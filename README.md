@@ -34,7 +34,7 @@ You need:
 - a Pixel Watch, set up in the Pixel Watch app
 
 1. Download the APK from [Releases](../../releases) and open it on your phone. Android may ask you to allow installs from your browser.
-2. Open **Wellbeing shim** and tap **Grant Do Not Disturb access**. Pick **Wellbeing shim** from the list, turn on **Allow Modes access** and confirm.
+2. Open **Wellbeing shim** and tap **Grant Do Not Disturb access**. Turn on **Allow Modes access** and confirm.
 3. Turn Do Not Disturb on or off on the watch. The phone should follow within a few seconds.
 
 If it doesn't, check that **Do Not Disturb & Bedtime** is turned on in the Pixel Watch app's settings.
