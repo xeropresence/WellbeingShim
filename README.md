@@ -34,12 +34,12 @@ You need:
 - a Pixel Watch, set up in the Pixel Watch app
 
 1. Download the APK from [Releases](../../releases) and open it on your phone. Android may ask you to allow installs from your browser.
-2. Open **Wellbeing shim**, tap **Grant Do Not Disturb access** and allow it.
+2. Open **Wellbeing shim** and tap **Grant Do Not Disturb access**. Pick **Wellbeing shim** from the list, turn on **Allow Modes access** and confirm.
 3. Turn Do Not Disturb on or off on the watch. The phone should follow within a few seconds.
 
 If it doesn't, check that **Do Not Disturb & Bedtime** is turned on in the Pixel Watch app's settings.
 
-To set a schedule, turn on **Bedtime schedule** and pick the times and days.
+To set a schedule, turn on **Bedtime schedule** and pick the times and days. No battery exemption is needed. Just leave **Allow background usage** on for Wellbeing shim, or the schedule won't run until you open the app.
 
 ## Optional: follow an Android mode
 
